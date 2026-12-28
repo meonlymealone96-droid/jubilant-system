@@ -22,7 +22,7 @@ client.once("ready", () => {
 
 client.on("messageCreate", async (message) => {
   if (message.author.bot) return;
-
+if (!message.mentions.has(client.user)) return;
   try {
     const channelId = message.channel.id;
     const history = conversations.get(channelId) || [];
